@@ -10,6 +10,11 @@ if (CMAKE_HOST_SYSTEM_NAME STREQUAL Darwin)
       COMMAND xcrun --sdk macosx --show-sdk-path
       OUTPUT_VARIABLE CMAKE_OSX_SYSROOT
       OUTPUT_STRIP_TRAILING_WHITESPACE)
+
+  # Set a consistent deployment target for all C/C++ targets (matches Swift bindings)
+  if(NOT DEFINED CMAKE_OSX_DEPLOYMENT_TARGET)
+    set(CMAKE_OSX_DEPLOYMENT_TARGET "10.10" CACHE STRING "Minimum macOS version")
+  endif()
 endif()
 
 project(llbuild LANGUAGES CXX)
